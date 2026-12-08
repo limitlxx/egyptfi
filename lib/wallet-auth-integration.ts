@@ -1,5 +1,5 @@
 import { WalletRequestError } from "@starknet-react/core";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 // import { auth } from "@clerk/nextjs/server";
 // import { useUser } from "@clerk/nextjs";
 
@@ -417,7 +417,7 @@ export const createWalletWithMerchantUpdate = async (
       console.warn("Wallet response did not contain publicKey");
 
       if (defaultConfig.showErrorToast) {
-        toast("Wallet created but address extraction failed", { icon: "⚠️" });
+        toast.warning("Wallet created but address extraction failed");
       }
     }
 
@@ -430,7 +430,7 @@ export const createWalletWithMerchantUpdate = async (
       const keyToStore = originalPin || encryptKeyForWallet!;
       const stored = safeLocalStorageSet(storageKey, keyToStore);
       if (!stored && defaultConfig.showErrorToast) {
-        toast("Wallet created but failed to store key locally", { icon: "⚠️" });
+        toast.warning("Wallet created but failed to store key locally");
       }
     }
 
@@ -479,9 +479,9 @@ export const createWalletWithMerchantUpdate = async (
     } else if (defaultConfig.updateMerchantRecord && !jwtToken) {
       console.warn("Skipping merchant record update: No JWT token available");
       if (defaultConfig.showErrorToast) {
-        toast("Wallet created but merchant record not updated (no JWT token)", {
-          icon: "⚠️",
-        });
+        toast.warning(
+          "Wallet created but merchant record not updated (no JWT token)",
+        );
       }
     }
 

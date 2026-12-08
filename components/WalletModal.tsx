@@ -1,167 +1,126 @@
-"use client";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import {
-  type Connector,
-  useConnect,
-} from "@starknet-react/core";
-import { useState } from "react";
-import toast from "react-hot-toast";
-import {
-  type StarknetkitConnector,
-  useStarknetkitConnectModal,
-} from "starknetkit";
-import { availableConnectors } from "@/connectors";
+"use client"
+
+import { useState } from "react"
+import { type Connector, useConnect } from "@starknet-react/core"
+import { Loader2 } from "lucide-react"
+import { useTheme } from "next-themes"
+import { toast } from "sonner"
+import { type StarknetkitConnector, useStarknetkitConnectModal } from "starknetkit"
+import { AuthDivider } from "@/components/auth/auth-divider"
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { availableConnectors } from "@/connectors"
 
 interface WalletModalProps {
-  isOpen: boolean;
-  onClose: () => void;
+  isOpen: boolean
+  onClose: () => void
+}
+
+const WALLETS: Record<string, { name: string; icon: string }> = {
+  argentX: {
+    name: "Ready Web",
+    icon: "https://cdn.prod.website-files.com/680f9220d4668b0e40862420/68501db2b0ca6f407c20579f_ready-logo-linear-inverted.svg",
+  },
+  braavos: { name: "Braavos", icon: "https://braavos.app/assets/favicon.ico" },
+  argentMobile: { name: "Ready Mobile", icon: "https://www.argent.xyz/favicon.ico" },
+  argentWebWallet: { name: "Ready Email", icon: "https://www.argent.xyz/favicon.ico" },
+}
+
+/** Marks the "choose a wallet" button as the pending one, as it has no connector yet. */
+const PICKER = "picker"
+
+function Spinner() {
+  return <Loader2 className="size-5 animate-spin motion-reduce:animate-none" aria-hidden />
 }
 
 const WalletModal = ({ isOpen, onClose }: WalletModalProps) => {
-  const { connectAsync, connectors } = useConnect();
-  const [isConnecting, setIsConnecting] = useState(false);
-  
+  const { connectAsync, connectors } = useConnect()
+  const { resolvedTheme } = useTheme()
+  const [pending, setPending] = useState<string | null>(null)
+
   const { starknetkitConnectModal } = useStarknetkitConnectModal({
     connectors: availableConnectors as StarknetkitConnector[],
-  });
+    modalTheme: resolvedTheme === "dark" ? "dark" : "light",
+  })
 
-  // Handle direct modal for starknetkit connect ---commented below
-  const handleConnectWithModal = async () => {
+  const connect = async (id: string, pickConnector: () => Promise<Connector | null>) => {
     try {
-      setIsConnecting(true);
-      const { connector } = await starknetkitConnectModal();
-      
-      if (!connector) {
-        return;
-      }
-      
-      await connectAsync({ connector: connector as Connector });
-      toast.success("Wallet connected successfully");
-      onClose();
-    } catch (err) {
-      console.error("Connection error:", err);
-      toast.error("Failed to connect wallet");
+      setPending(id)
+      const connector = await pickConnector()
+      if (!connector) return
+      await connectAsync({ connector })
+      toast.success("Wallet connected")
+      onClose()
+    } catch {
+      toast.error("We couldn't connect your wallet. Please try again.")
     } finally {
-      setIsConnecting(false);
+      setPending(null)
     }
-  };
+  }
 
-  const handleDirectConnect = async (connector: Connector) => {
-    try {
-      setIsConnecting(true);
-      await connectAsync({ connector });
-      toast.success("Wallet connected successfully");
-      onClose();
-    } catch (err) {
-      console.error("Connection error:", err);
-      toast.error("Failed to connect wallet");
-    } finally {
-      setIsConnecting(false);
-    }
-  };
-
-  // Helper function to get wallet info
-  const getWalletInfo = (connector: Connector) => {
-    const walletMap: Record<string, { name: string; icon?: string }> = {
-      'argentX': {
-        name: 'Ready Web',
-        icon: 'https://cdn.prod.website-files.com/680f9220d4668b0e40862420/68501db2b0ca6f407c20579f_ready-logo-linear-inverted.svg'
-      },
-      'braavos': {
-        name: 'Braavos',
-        icon: 'https://braavos.app/assets/favicon.ico'
-      },
-      'argentMobile': {
-        name: 'Ready Mobile',
-        icon: 'https://www.argent.xyz/favicon.ico'
-      },
-      'argentWebWallet': {
-        name: 'Ready Email',
-        icon: 'https://www.argent.xyz/favicon.ico'
-      }
-    };
-
-    return walletMap[connector.id] || { name: connector.id, icon: undefined };
-  };
+  const pickFromList = async () => {
+    const { connector } = await starknetkitConnectModal()
+    return (connector as Connector | null) ?? null
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md bg-card border border-border">
-        <DialogHeader>
-          <DialogTitle className="text-center text-xl font-bold">
-            Connect Your Wallet
-          </DialogTitle>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] gap-5 overflow-y-auto rounded-3xl border-hairline bg-card sm:max-w-sm sm:rounded-3xl">
+        <DialogHeader className="text-center sm:text-center">
+          <DialogTitle className="font-display text-xl font-medium text-foreground">Connect your wallet</DialogTitle>
+          <DialogDescription>Choose a wallet to continue.</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-3 mt-6">
-          {/* StarknetKit Modal Button */}
-          <Button
-            variant="default"
-            className="w-full h-12 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-            onClick={handleConnectWithModal}
-            disabled={isConnecting}
-          >
-            {isConnecting ? "Connecting..." : "Connect with StarknetKit Modal"}
-          </Button>
+        <Button
+          className="h-12 w-full gap-2 rounded-full"
+          onClick={() => void connect(PICKER, pickFromList)}
+          disabled={pending !== null}
+          aria-busy={pending === PICKER || undefined}
+        >
+          {pending === PICKER && <Spinner />}
+          {pending === PICKER ? "Connecting…" : "Choose a wallet"}
+        </Button>
 
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-border" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">
-                Or connect directly
-              </span>
-            </div>
-          </div>
+        <AuthDivider>Or connect directly</AuthDivider>
 
-          {/* Individual Connector Buttons */}
-          {connectors.map((connector: Connector) => {
-            const walletInfo = getWalletInfo(connector);
+        <ul className="space-y-2.5">
+          {connectors.map((connector) => {
+            const wallet = WALLETS[connector.id]
+            const isPending = pending === connector.id
             return (
-              <Button
-                key={connector.id}
-                variant="outline"
-                className="w-full h-16 flex items-center justify-start gap-4 p-4"
-                onClick={() => handleDirectConnect(connector)}
-                disabled={isConnecting}
-              >
-                {walletInfo.icon && (
-                  <img 
-                    src={walletInfo.icon} 
-                    className="w-[30px] h-[30px]" 
-                    alt={walletInfo.name}
-                    onError={(e) => {
-                      // Hide image if it fails to load
-                      e.currentTarget.style.display = 'none';
-                    }}
-                  />
-                )}
-                <div className="text-left">
-                  <div className="font-semibold">
-                    {walletInfo.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Connect directly to wallet
-                  </div>
-                </div>
-              </Button>
-            );
+              <li key={connector.id}>
+                <Button
+                  variant="outline"
+                  className="h-14 w-full justify-start gap-3 rounded-full border-hairline bg-transparent px-5"
+                  onClick={() => void connect(connector.id, async () => connector)}
+                  disabled={pending !== null}
+                  aria-busy={isPending || undefined}
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center">
+                    {isPending ? (
+                      <Spinner />
+                    ) : (
+                      wallet && (
+                        <img
+                          src={wallet.icon}
+                          alt=""
+                          className="size-7"
+                          onError={(event) => {
+                            event.currentTarget.style.visibility = "hidden"
+                          }}
+                        />
+                      )
+                    )}
+                  </span>
+                  {wallet?.name ?? connector.id}
+                </Button>
+              </li>
+            )
           })}
-        </div>
-
-        <div className="mt-6 text-center text-sm text-muted-foreground">
-          Connect your wallet to use the application.
-        </div>
+        </ul>
       </DialogContent>
     </Dialog>
-  );
-};
+  )
+}
 
-export default WalletModal;
+export default WalletModal

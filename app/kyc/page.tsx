@@ -227,12 +227,12 @@ export default function KycPage() {
         <div className="text-left mb-12">
           <div
             className="inline-block p-8 rounded-lg border-2"
-            style={{ borderColor: "#d4af37" }}
+            style={{ borderColor: "var(--primary)" }}
           >
             <div className="mb-6">
               <h2
                 className="text-2xl font-bold mb-2"
-                style={{ color: "#d4af37" }}
+                style={{ color: "var(--primary)" }}
               >
                 Privacy-Preserving KYC
               </h2>
@@ -247,7 +247,7 @@ export default function KycPage() {
             <div>
               <h2
                 className="text-2xl font-bold mb-2"
-                style={{ color: "#d4af37" }}
+                style={{ color: "var(--primary)" }}
               >
                 Zero-Knowledge Technology
               </h2>
@@ -266,7 +266,7 @@ export default function KycPage() {
               <div className="text-center mb-6">
                 <h2
                   className="text-3xl font-bold mb-2"
-                  style={{ color: "#d4af37" }}
+                  style={{ color: "var(--primary)" }}
                 >
                   Government ID
                 </h2>
@@ -338,7 +338,7 @@ export default function KycPage() {
               <div className="text-center mb-6">
                 <h2
                   className="text-3xl font-bold mb-2"
-                  style={{ color: "#d4af37" }}
+                  style={{ color: "var(--primary)" }}
                 >
                   Business License
                 </h2>
@@ -411,7 +411,7 @@ export default function KycPage() {
             <div className="text-center mb-6">
               <h2
                 className="text-3xl font-bold mb-2"
-                style={{ color: "#d4af37" }}
+                style={{ color: "var(--primary)" }}
               >
                 Proof of Address
               </h2>
@@ -488,7 +488,7 @@ export default function KycPage() {
                 disabled={!allFilesUploaded}
                 className="px-8 py-3 text-lg"
                 style={{
-                  backgroundColor: allFilesUploaded ? "#d4af37" : undefined,
+                  backgroundColor: allFilesUploaded ? "var(--primary)" : undefined,
                   color: allFilesUploaded ? "white" : undefined,
                 }}
               >

@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import Link from "next/link";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import WalletConnection from "@/components/WalletConnection";
 import { useWallet } from "@/hooks/useWallet";
 import { usePaymaster } from "@/hooks/usePayMaster";

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { get_payment } from "@/services/paymentService";
 
 export default function ConfirmPage() {

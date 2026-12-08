@@ -25,7 +25,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { AuthManager } from "@/lib/auth-utils";
 // import { useToast } from '@/hooks/use-toast';
 import { useRouter } from "next/navigation";
@@ -486,7 +486,7 @@ export default function DeveloperTab({ webhook }: DeveloperTabProps) {
             </div>
             <div
               className="bg-background text-foreground border-2 rounded-lg p-4"
-              style={{ borderColor: "#d4af37" }}
+              style={{ borderColor: "var(--primary)" }}
             >
               <h4 className="font-semibold mb-2">Webhook Events</h4>
               <ul className="text-sm space-y-1">
@@ -497,7 +497,7 @@ export default function DeveloperTab({ webhook }: DeveloperTabProps) {
             </div>
             <Button
               className="w-full bg-background text-foreground border-2"
-              style={{ borderColor: '#d4af37' }}
+              style={{ borderColor: 'var(--primary)' }}
               onClick={updateWebhookUrl}
               disabled={!webhookUrl}
             >

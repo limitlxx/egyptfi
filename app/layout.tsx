@@ -1,10 +1,29 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
+import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { NetworkStatusProvider } from "@/components/NetworkStatusProvider";
+import { AuthGate } from "@/components/session/auth-gate";
+import { SessionProvider } from "@/components/session/session-provider";
 import { ChipiProvider } from "@chipi-stack/nextjs";
 import { ClerkProvider } from '@clerk/nextjs'
+import { Inter, Manrope, Open_Sans } from "next/font/google";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-open-sans",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "EgyptFi",
@@ -18,33 +37,20 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-    <html lang="en" suppressHydrationWarning={true}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&family=Lato:wght@100;300;400;700;900&display=swap"
-          rel="stylesheet"
-        />
-        <style>{`
-html {
-  font-family: 'Lato', sans-serif;
-  --font-heading: 'Lexend', sans-serif;
-  --font-body: 'Lato', sans-serif;
-}
-        `}</style>
-      </head>
+    <html
+      lang="en"
+      suppressHydrationWarning={true}
+      className={`${manrope.variable} ${openSans.variable} ${inter.variable}`}
+    >
       <body>
         <NetworkStatusProvider>
           <Providers>
          
               <ChipiProvider>
-                {children}
-                <Toaster />
+                <SessionProvider>
+                  <AuthGate>{children}</AuthGate>
+                </SessionProvider>
+                <Toaster position="top-right" closeButton />
               </ChipiProvider>
             
           </Providers>

@@ -1,93 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { Navbar } from "@/components/navbar";
-import { HeroSection } from "@/components/hero-section";
-import { FeaturesSection } from "@/components/features-section";
-import { PreFooter } from "@/components/pre-footer";
-import { Footer } from "@/components/footer";
+import { LandingNav } from "@/components/landing/landing-nav";
+import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { Treasury } from "@/components/landing/treasury";
+import { WhyEgyptfi } from "@/components/landing/why-egyptfi";
+import { Audience } from "@/components/landing/audience";
+import { About } from "@/components/landing/about";
+import { LandingFooter } from "@/components/landing/landing-footer";
+import { StackLayer } from "@/components/landing/stack-layer";
 import { SignupModal } from "@/components/signup-modal";
-import { LoginModal } from "@/components/signin-modal";
-import PrismBackground from "@/components/prism-background";
 
 export default function HomePage() {
   const [showSignupModal, setShowSignupModal] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
 
-  const handleGetStarted = () => {
-    setShowSignupModal(true);
-  };
-
-  const handleLogin = () => {
-    setShowLoginModal(true);
-  };
+  const handleGetStarted = () => setShowSignupModal(true);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Background Animation */}
-      <div
-        style={{
-          width: "100%",
-          height: "100vh",
-          position: "fixed",
-          top: 0,
-          left: 0,
-          pointerEvents: "none",
-        }}
-      >
-        <PrismBackground
-          animationType="3drotate"
-          timeScale={0.5}
-          height={3.5}
-          baseWidth={4.5}
-          scale={3.6}
-          hueShift={0.125}
-          colorFrequency={0.8}
-          noise={0.2}
-          glow={0.5}
-        />
-      </div>
+      {/* Outside the scroll stack: a layer's blur filter would trap a fixed child inside it. */}
+      <LandingNav onScrollToSection={scrollToSection} />
 
-      {/* Navbar */}
-      <Navbar
-        onGetStarted={handleGetStarted}
-        onLogin={handleLogin}
-        onScrollToSection={scrollToSection}
-      />
+      <main>
+        {/* Scroll stack: the hero and each "How it works" panel stick, the next slides over. */}
+        <div className="relative">
+          <StackLayer className="relative bg-background motion-safe:md:sticky motion-safe:md:top-[min(0px,calc(100svh-640px))]">
+            <Hero onGetStarted={handleGetStarted} />
+          </StackLayer>
+          <HowItWorks />
+        </div>
+        <Treasury onGetStarted={handleGetStarted} />
+        <WhyEgyptfi />
+        <Audience />
+        <About onGetStarted={handleGetStarted} />
+      </main>
 
-      {/* Hero Section */}
-      <HeroSection onGetStarted={handleGetStarted} />
+      <LandingFooter onScrollToSection={scrollToSection} />
 
-      {/* Features Section */}
-      <FeaturesSection />
-
-      {/* Pre-Footer Section */}
-      <PreFooter onGetStarted={handleGetStarted} />
-
-      {/* Footer */}
-      <Footer />
-
-      {/* Signup Modal */}
       <SignupModal
         isOpen={showSignupModal}
         onClose={() => setShowSignupModal(false)}
-      />
-
-      {/* Login Modal */}
-      <LoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-        onSwitchToSignup={() => {
-          setShowLoginModal(false);
-          setShowSignupModal(true);
-        }}
       />
     </div>
   );

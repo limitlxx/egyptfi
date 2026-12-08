@@ -3,77 +3,150 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Brand: Figma "NAXUS - EGYPFI" (ink #1a1c20 on near-white). Gold was retired.
+ * Components must use these tokens, never hex values (see .claude/rules/ui-motion.md).
+ * Text tokens are slightly darker than the Figma greys so body copy keeps >= 4.5:1 contrast.
+ */
 :root {
-  /* Light mode - White background with gold accents #170b02;*/
-  --background: #ffffff;
-  --foreground: #170b02;
+  --background: #fcfcfc;
+  --foreground: #252525;
   --card: #ffffff;
-  --card-foreground: #170b02;
+  --card-foreground: #252525;
   --popover: #ffffff;
-  --popover-foreground: #170b02;
-  --primary: #d4af37; /* Gold */
-  --primary-foreground: #170b02;
-  --secondary: #f8f4e3; /* Light gold tint */
-  --secondary-foreground: #170b02;
-  --muted: #f8f4e3;
-  --muted-foreground: #6b5b47;
-  --accent: #d4af37; /* Gold accent */
-  --accent-foreground: #170b02;
+  --popover-foreground: #252525;
+  --primary: #1a1c20; /* PRY/BLACK100 */
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #252525;
+  --muted: #f8f8f8;
+  --muted-foreground: #7c7b7b; /* Figma body copy: card and step descriptions */
+  --accent: #f1f1f1;
+  --accent-foreground: #1a1c20;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #d4af37;
-  --chart-1: #d4af37;
-  --chart-2: #b8860b;
-  --chart-3: #daa520;
-  --chart-4: #ffd700;
-  --chart-5: #f0e68c;
+  --border: #dad8d8;
+  --input: #dad8d8;
+  --ring: #1a1c20;
+  --chart-1: #1a1c20;
+  --chart-2: #6d5bd0;
+  --chart-3: #1f9d7a;
+  --chart-4: #d9a21b;
+  --chart-5: #3b9ad9;
   --radius: 0.625rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #170b02;
-  --sidebar-primary: #d4af37;
-  --sidebar-primary-foreground: #170b02;
-  --sidebar-accent: #f8f4e3;
-  --sidebar-accent-foreground: #170b02;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #d4af37;
+  --sidebar: #fcfcfc;
+  --sidebar-foreground: #252525;
+  --sidebar-primary: #1a1c20;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f1f1;
+  --sidebar-accent-foreground: #1a1c20;
+  --sidebar-border: #dad8d8;
+  --sidebar-ring: #1a1c20;
+
+  /* Landing surfaces and illustration tints (from Figma) */
+  --surface: #fafafa;
+  --ink: #090909;
+  --ink-foreground: #faf7f7;
+  --ink-muted: #b4aeae;
+  --tint-pink: #fdd6f5;
+  --tint-lavender: #e7e4ff;
+  --tint-violet: #ebe5fc;
+  --tint-sky: #d7eefe;
+  --tint-peach: #ffd5bf;
+  --tint-mint: #ccf6ea;
+  --tint-gold: #f0cc54;
+
+  /* Hero text (Figma: heading #444, subtitle #5d5c5c) */
+  --hero-title: #444444;
+  --hero-subtitle: #5d5c5c;
+  --wordmark: #323030;
+
+  /*
+   * Copy greys from Figma, dark to light: foreground #252525, copy-secondary, copy-tertiary,
+   * muted-foreground, copy-subtle.
+   * secondary: eyebrows, step titles, footer links. tertiary: nav links, footer note.
+   * subtle: section descriptions. hairline: footer dividers.
+   */
+  --copy-secondary: #4a4949;
+  --copy-tertiary: #666565;
+  --copy-subtle: #9a9696;
+  --hairline: #eeeaea;
+  --bar-shadow: 0 3px 8px -4px rgb(0 0 0 / 0.18);
+
+  /* Status tokens: text is darker than the Figma oranges and reds so pills keep >= 4.5:1 */
+  --success: #166534;
+  --success-soft: #e8f6ed;
+  --warning: #92400e;
+  --warning-soft: #fbf1e6;
+  --info: #1d4ed8;
+  --info-soft: #e6eefb;
+  --destructive-soft: #fbe9e9;
+  --destructive-text: #b91c1c;
+
+  /* Fonts are provided by next/font in app/layout.tsx */
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion tokens (mirror lib/motion.ts) */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  /* Dark mode - Black background with gold accents */
-  --background: #170b02; /* Dark brown/black */
-  --foreground: #ffffff;
-  --card: #1a0f05; /* Slightly lighter than background */
-  --card-foreground: #ffffff;
-  --popover: #1a0f05;
-  --popover-foreground: #ffffff;
-  --primary: #d4af37; /* Gold - consistent with light mode */
-  --primary-foreground: #170b02;
-  --secondary: #2a1f15; /* Darker gold tint */
-  --secondary-foreground: #ffffff;
-  --muted: #2a1f15;
-  --muted-foreground: #b8a089;
-  --accent: #d4af37; /* Gold accent - consistent */
-  --accent-foreground: #170b02;
+  --background: #090909;
+  --foreground: #fcfcfc;
+  --card: #131316;
+  --card-foreground: #fcfcfc;
+  --popover: #131316;
+  --popover-foreground: #fcfcfc;
+  --primary: #fcfcfc;
+  --primary-foreground: #1a1c20;
+  --secondary: #1c1c20;
+  --secondary-foreground: #fcfcfc;
+  --muted: #17171a;
+  --muted-foreground: #a8a5a5;
+  --accent: #1f1f23;
+  --accent-foreground: #fcfcfc;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #3a2f25;
-  --input: #3a2f25;
-  --ring: #d4af37;
-  --chart-1: #d4af37;
-  --chart-2: #b8860b;
-  --chart-3: #daa520;
-  --chart-4: #ffd700;
-  --chart-5: #f0e68c;
-  --sidebar: #170b02;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #d4af37;
-  --sidebar-primary-foreground: #170b02;
-  --sidebar-accent: #2a1f15;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #3a2f25;
-  --sidebar-ring: #d4af37;
+  --border: #2a2a2e;
+  --input: #2a2a2e;
+  --ring: #fcfcfc;
+  --chart-1: #fcfcfc;
+  --chart-2: #9d8ff5;
+  --chart-3: #3fcaa1;
+  --chart-4: #f0c04a;
+  --chart-5: #6bb8ee;
+  --sidebar: #090909;
+  --sidebar-foreground: #fcfcfc;
+  --sidebar-primary: #fcfcfc;
+  --sidebar-primary-foreground: #1a1c20;
+  --sidebar-accent: #1f1f23;
+  --sidebar-accent-foreground: #fcfcfc;
+  --sidebar-border: #2a2a2e;
+  --sidebar-ring: #fcfcfc;
+
+  --surface: #0f0f12;
+  --hero-title: #f1efef;
+  --hero-subtitle: #b9b5b5;
+  --wordmark: #e4e1e1;
+  --copy-secondary: #d9d6d6;
+  --copy-tertiary: #bfbbbb;
+  --copy-subtle: #8a8686;
+  --hairline: #232327;
+  --bar-shadow: 0 3px 8px -4px rgb(0 0 0 / 0.7);
+
+  --success: #6ee7a0;
+  --success-soft: #12261b;
+  --warning: #f5b65c;
+  --warning-soft: #2a1f10;
+  --info: #8fb4ff;
+  --info-soft: #14203a;
+  --destructive-soft: #2e1515;
+  --destructive-text: #ff8a8a;
 }
 
 @theme inline {
@@ -113,6 +186,72 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-lavender: var(--tint-lavender);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-sky: var(--tint-sky);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-mint: var(--tint-mint);
+  --color-tint-gold: var(--tint-gold);
+  --color-hero-title: var(--hero-title);
+  --color-hero-subtitle: var(--hero-subtitle);
+  --color-wordmark: var(--wordmark);
+  --color-copy-secondary: var(--copy-secondary);
+  --color-copy-tertiary: var(--copy-tertiary);
+  --color-copy-subtle: var(--copy-subtle);
+  --color-hairline: var(--hairline);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-text: var(--destructive-text);
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-body);
+  --font-inter: var(--font-ui);
+  --shadow-layer: 0 -6px 16px -8px rgb(0 0 0 / 0.18);
+  --shadow-bar: var(--bar-shadow);
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float var(--float-duration, 2.8s) var(--float-delay, 0s) infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* Same hop as the old JS loop: quick rise, slower at the top, fall, small rebound, short rest. */
+  @keyframes float {
+    0% {
+      transform: translate3d(0, 0, 0);
+      animation-timing-function: ease-out;
+    }
+    30% {
+      transform: translate3d(0, calc(var(--float-distance, 24px) * -1), 0);
+      animation-timing-function: ease-in;
+    }
+    55% {
+      transform: translate3d(0, 0, 0);
+      animation-timing-function: ease-out;
+    }
+    68% {
+      transform: translate3d(0, calc(var(--float-distance, 24px) * -0.2), 0);
+      animation-timing-function: ease-in;
+    }
+    80%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+  }
 }
 
 @layer base {

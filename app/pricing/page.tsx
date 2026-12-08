@@ -113,7 +113,7 @@ export default function PricingPage() {
           <div className="flex items-center space-x-4">
             <Button
               onClick={handleGetStarted}
-              className="bg-[#d4af37] hover:bg-[#d4af37]/90 text-white"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               Get Started
             </Button>
@@ -124,12 +124,12 @@ export default function PricingPage() {
       <div className="container mx-auto px-4 py-12 max-w-7xl">
         {/* Hero Section */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-[#d4af37] rounded-full text-sm font-medium mb-6">
+          <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-primary rounded-full text-sm font-medium mb-6">
             <Calculator className="w-4 h-4 mr-2" />
             Transparent Pricing
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Simple, Transparent <span className="text-[#d4af37]">Pricing</span>
+            Simple, Transparent <span className="text-primary">Pricing</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
             Pay only for what you use. No hidden fees, no setup costs. Start

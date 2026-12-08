@@ -124,7 +124,7 @@ const WithdrawFromPoolDialog: React.FC<WithdrawToVaultDialogProps> = ({
       <DialogTrigger asChild>
         <Button
           className="w-full mt-4 bg-background text-foreground border-2"
-          style={{ borderColor: "#d4af37" }}
+          style={{ borderColor: "var(--primary)" }}
         >
           Withdraw from Pool
         </Button>
@@ -164,7 +164,7 @@ const WithdrawFromPoolDialog: React.FC<WithdrawToVaultDialogProps> = ({
             onClick={handleWithdraw}
             disabled={isWithdrawing || !withdrawAmount || !withdrawPin}
             className="bg-background text-foreground border-2"
-            style={{ borderColor: "#d4af37" }}
+            style={{ borderColor: "var(--primary)" }}
           >
             {isWithdrawing ? (
               <>

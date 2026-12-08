@@ -59,3 +59,11 @@ egyptfi_complete.zip
 ../contract/target
 .kilocode
 contract/target/
+.claude/
+/target/
+
+# macOS
+.DS_Store
+
+# local docs (the /docs route in app/docs stays tracked)
+/docs/

@@ -10,7 +10,7 @@ import {
   type StarknetkitConnector,
   useStarknetkitConnectModal,
 } from "starknetkit";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { availableConnectors } from "@/connectors";
 
 export const useWallet = () => {

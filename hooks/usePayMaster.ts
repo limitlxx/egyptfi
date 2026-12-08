@@ -7,7 +7,7 @@ import {
 } from '@starknet-react/core';
 import { Call, FeeMode } from 'starknet';
 import { usePaymasterCredits } from './usePaymasterCredits';
-import toast from 'react-hot-toast';
+import { toast } from "sonner";
 
 interface UsePaymasterOptions {
   calls?: Call[];

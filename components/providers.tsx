@@ -9,6 +9,7 @@ import {
 } from "@starknet-react/core";
 import { availableConnectors } from "@/connectors";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionConfig } from "framer-motion";
 
 export function Providers({ children }: { children: ReactNode }) {
   return (
@@ -43,7 +44,7 @@ export function Providers({ children }: { children: ReactNode }) {
         connectors={availableConnectors}
         explorer={voyager}
       >
-        {children}
+        <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </StarknetConfig>
     </ThemeProvider>
   );

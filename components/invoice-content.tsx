@@ -35,7 +35,7 @@ import { cn } from "@/lib/utils";
 import { DialogClose } from "@/components/ui/dialog";
 import { PaymentModeIndicator } from "./PaymentModeIndicator";
 import { number } from "zod";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { type Connector, useConnect } from "@starknet-react/core";
 import { useWallet } from "@/hooks/useWallet";
 import {

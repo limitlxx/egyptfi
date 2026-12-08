@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useAccount } from "@starknet-react/core";
 import { CallData, uint256 } from "starknet";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { EGYPT_MAINNET_CONTRACT_ADDRESS } from "@/lib/utils"; // Adjust imports
 import { EGYPTFI_ABI } from "@/lib/abi";
 

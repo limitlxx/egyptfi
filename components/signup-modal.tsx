@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { PinField } from "@/components/auth/pin-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,8 +66,6 @@ export const SignupModal: React.FC<SignupModalProps> = ({
     pin: "",
     confirmPin: "",
   });
-  const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
-  const confirmPinRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isPending, setIsPending] = useState(false);
@@ -78,7 +77,7 @@ export const SignupModal: React.FC<SignupModalProps> = ({
   const router = useRouter();
   const { createWalletAsync } = useCreateWallet();
   const { user } = useUser();
-  const { getToken } = useAuth();
+  const { getToken, isSignedIn, signOut } = useAuth();
   const { signUp, isLoaded, setActive } = useSignUp();
   const { callAnyContractAsync, data } = useCallAnyContract();
 const [isResending, setIsResending] = useState(false);
@@ -122,50 +121,6 @@ const [isResending, setIsResending] = useState(false);
 
   const validatePin = (pin: string) => {
     return /^\d{6}$/.test(pin);
-  };
-
-  const renderPinInputs = (
-    value: string,
-    onChange: (value: string) => void,
-    refs: React.MutableRefObject<(HTMLInputElement | null)[]>
-  ) => {
-    const digits = value.split("");
-
-    return (
-      <div className="flex justify-center space-x-2">
-        {Array.from({ length: 6 }, (_, index) => (
-          <input
-            key={index}
-            ref={(el) => {
-              refs.current[index] = el;
-            }}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={1}
-            value={digits[index] || ""}
-            onChange={(e) => {
-              const newDigit = e.target.value.replace(/\D/g, "");
-              const newDigits = [...digits];
-              newDigits[index] = newDigit;
-              const newValue = newDigits.join("").slice(0, 6);
-              onChange(newValue);
-
-              // Auto-focus next input
-              if (newDigit && index < 5) {
-                refs.current[index + 1]?.focus();
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Backspace" && !digits[index] && index > 0) {
-                refs.current[index - 1]?.focus();
-              }
-            }}
-            className="w-12 h-12 text-center text-lg font-semibold border-2 border-muted rounded-lg focus:border-primary focus:outline-none"
-          />
-        ))}
-      </div>
-    );
   };
 
   const handleInputChange = (field: keyof SignupData, value: string) => {
@@ -220,7 +175,8 @@ const [isResending, setIsResending] = useState(false);
       // Step 1: Create Clerk user account with proper password
       const strongPassword = `${signupData.pin}EgyptFi2024!`;
 
-      console.log("Creating Clerk user with email:", signupData.email);
+      // Clerk refuses a new account while an earlier, unfinished session is still open
+      if (isSignedIn) await signOut(async () => {});
 
       const clerkSignUpResult = await signUp.create({
         emailAddress: signupData.email,
@@ -299,9 +255,6 @@ const [isResending, setIsResending] = useState(false);
             "Failed to create authenticated session after verification"
           );
         }
-
-        localStorage.setItem("clerkUserId", clerkUserId);
-        localStorage.setItem("clerkToken", token);
 
         // Proceed with merchant registration and wallet creation
         await registerMerchantAndCreateWallet(clerkUserId, token);
@@ -503,11 +456,12 @@ const [isResending, setIsResending] = useState(false);
               </p>
             </div>
             <div className="space-y-2">
-              {renderPinInputs(
-                signupData.pin,
-                (value) => handleInputChange("pin", value),
-                pinRefs
-              )}
+              <PinField
+                value={signupData.pin}
+                onChange={(value) => handleInputChange("pin", value)}
+                label="Choose a 6-digit PIN"
+                autoFocus
+              />
             </div>
           </div>
         );
@@ -525,11 +479,12 @@ const [isResending, setIsResending] = useState(false);
               </p>
             </div>
             <div className="space-y-2">
-              {renderPinInputs(
-                signupData.confirmPin,
-                (value) => handleInputChange("confirmPin", value),
-                confirmPinRefs
-              )}
+              <PinField
+                value={signupData.confirmPin}
+                onChange={(value) => handleInputChange("confirmPin", value)}
+                label="Confirm your 6-digit PIN"
+                autoFocus
+              />
             </div>
           </div>
         );
@@ -589,7 +544,7 @@ const [isResending, setIsResending] = useState(false);
               <div role="status">
                 <svg
                   aria-hidden="true"
-                  className="w-8 h-8 text-gray-200 animate-spin fill-[#d4af37]"
+                  className="w-8 h-8 text-gray-200 animate-spin fill-primary"
                   viewBox="0 0 100 101"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"

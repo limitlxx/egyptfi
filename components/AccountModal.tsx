@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Copy, LogOut } from "lucide-react";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 import { useAccount, useDisconnect } from "@starknet-react/core"; 
 import { useState } from "react";
 import { useRouter } from "next/navigation"

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getSponsorActivity } from '@/services/paymasterService';
-import toast from 'react-hot-toast';
+import { toast } from "sonner";
 
 interface PaymasterActivity {
   name: string;

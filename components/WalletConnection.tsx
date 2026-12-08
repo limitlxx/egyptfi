@@ -11,7 +11,7 @@ import {
 import { Copy, ExternalLink, LogOut, Wallet } from "lucide-react";
 import WalletModal from "./WalletModal";
 import { useWallet } from "@/hooks/useWallet";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 
 export default function WalletConnection() {
   const [isModalOpen, setIsModalOpen] = useState(false);

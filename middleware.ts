@@ -14,6 +14,7 @@ const isProtectedRoute = createRouteMatcher([
 const isPublicApiRoute = createRouteMatcher([
   "/api/merchants/register",
   "/api/merchants/login",
+  "/api/merchants/login/challenge",
   "/api/merchants/check",
   "/api/merchants/update-wallet",
   "/api/merchants/kyc/submit",

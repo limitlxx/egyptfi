@@ -56,48 +56,31 @@ export class AuthManager {
     localStorage.setItem("current_environment", environment);
   }
 
+  /**
+   * Resolves `true` when the server accepts the stored key and `false` when it rejects it
+   * (or no key is stored). Rejects when the check itself could not complete (network failure
+   * or a server error), so callers can offer a retry instead of reporting an expired session.
+   */
   static async isAuthenticated(): Promise<boolean> {
     const merchant = this.getMerchantInfo();
-    const currentEnv = this.getCurrentEnvironment();
-    const keys = this.getApiKeys(currentEnv);
+    const keys = this.getApiKeys(this.getCurrentEnvironment());
 
-    if (!merchant || !keys?.publicKey) {
-      console.error(
-        "Authentication failed: Missing merchant info or public key"
-      );
-      return false;
-    }
+    if (!merchant || !keys?.publicKey) return false;
 
-    try {
-      const response = await fetch("/api/auth/verify-key", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          publicKey: keys.publicKey,
-          walletAddress: merchant.walletAddress,
-        }),
-      });
+    const response = await fetch("/api/auth/verify-key", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        publicKey: keys.publicKey,
+        walletAddress: merchant.walletAddress,
+      }),
+    });
 
-      if (response.status === 401) {
-        console.warn(
-          "Public key verification returned 401 - key may be invalid"
-        );
-        return false;
-      }
+    if (response.status === 401) return false;
+    if (!response.ok) throw new Error(`Key check failed with status ${response.status}`);
 
-      const { success, error } = await response.json();
-      if (!success) {
-        console.error("Authentication failed:", error);
-        return false;
-      }
-      return true;
-    } catch (error) {
-      console.error(
-        "Authentication error:",
-        error instanceof Error ? error.message : error
-      );
-      return false;
-    }
+    const body: { success?: boolean } = await response.json();
+    return body.success === true;
   }
 
   static clearAuth(): void {
@@ -106,6 +89,9 @@ export class AuthManager {
     localStorage.removeItem("testnet_keys");
     localStorage.removeItem("mainnet_keys");
     localStorage.removeItem("current_environment");
+    // Older versions stored the Clerk token and user id here. Nothing reads them; clear any that remain.
+    localStorage.removeItem("clerkToken");
+    localStorage.removeItem("clerkUserId");
   }
 
   static async makeAuthenticatedRequest(
@@ -117,8 +103,6 @@ export class AuthManager {
     const keys = this.getApiKeys(currentEnv);
     const merchant = this.getMerchantInfo();
 
-    console.log("Making authenticated request with keys:", keys);    
-
     if (!keys?.publicKey || !merchant?.walletAddress) {
       throw new Error("No public key or wallet address found");
     }
@@ -126,19 +110,12 @@ export class AuthManager {
     const headers = {
       ...options.headers,
       "x-api-key": keys.publicKey,
-      // "X-Wallet-Address": merchant.walletAddress,
       "X-Environment": currentEnv,
     };
 
-    const response = await fetch(url, {
+    return fetch(url, {
       ...options,
       headers,
     });
-
-    if (response.status === 401) {
-      console.warn("Request returned 401 - API key may be invalid");
-    }
-
-    return response;
   }
 }

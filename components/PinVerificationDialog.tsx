@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -8,10 +8,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Lock, X } from "lucide-react";
+import { PinField } from "@/components/auth/pin-field";
 import { verifyPin } from "@/lib/wallet-auth-integration"; // Adjust import path
 
 interface PinVerificationDialogProps {
@@ -30,51 +29,6 @@ export const PinVerificationDialog: React.FC<PinVerificationDialogProps> = ({
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isVerifying, setIsVerifying] = useState(false);
-  const pinRefs = useRef<(HTMLInputElement | null)[]>([]);
-
-  const renderPinInputs = (
-    value: string,
-    onChange: (value: string) => void,
-    refs: React.MutableRefObject<(HTMLInputElement | null)[]>
-  ) => {
-    const digits = value.split("");
-
-    return (
-      <div className="flex justify-center space-x-2">
-        {Array.from({ length: 6 }, (_, index) => (
-          <input
-            key={index}
-            ref={(el) => {
-              refs.current[index] = el;
-            }}
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={1}
-            value={digits[index] || ""}
-            onChange={(e) => {
-              const newDigit = e.target.value.replace(/\D/g, "");
-              const newDigits = [...digits];
-              newDigits[index] = newDigit;
-              const newValue = newDigits.join("").slice(0, 6);
-              onChange(newValue);
-
-              // Auto-focus next input
-              if (newDigit && index < 5) {
-                refs.current[index + 1]?.focus();
-              }
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Backspace" && !digits[index] && index > 0) {
-                refs.current[index - 1]?.focus();
-              }
-            }}
-            className="w-12 h-12 text-center text-lg font-semibold border-2 border-muted rounded-lg focus:border-primary focus:outline-none transition-colors"
-          />
-        ))}
-      </div>
-    );
-  };
 
   const handleVerify = async () => {
     if (!pin || pin.length < 4) {
@@ -94,7 +48,6 @@ export const PinVerificationDialog: React.FC<PinVerificationDialogProps> = ({
         setError(result.error || "Invalid PIN");
         setPin(""); // Clear input on failure
       }
-      setTimeout(() => pinRefs.current[0]?.focus(), 100);
     } catch (err) {
       setError("Verification failed. Try again.");
     } finally {
@@ -115,7 +68,7 @@ export const PinVerificationDialog: React.FC<PinVerificationDialogProps> = ({
           <p className="text-sm text-muted-foreground text-center">
             Enter your 6-digit PIN to authorize this payment.
           </p>
-          {renderPinInputs(pin, setPin, pinRefs)}
+          <PinField value={pin} onChange={setPin} label="Your 6-digit PIN" invalid={!!error} autoFocus />
           {error && (
             <Alert variant="destructive">
               <AlertDescription>{error}</AlertDescription>

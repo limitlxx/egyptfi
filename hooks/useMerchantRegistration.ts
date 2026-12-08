@@ -7,7 +7,7 @@ import MerchantRegistrationService, {
 } from '@/services/merchantRegistrationService';
 import { useRegisterMerchantCalls } from './useRegisterMerchantCalls';
 import { usePaymaster } from './usePayMaster';
-import toast from 'react-hot-toast';
+import { toast } from "sonner";
 import { Call } from 'starknet';
 
 interface MerchantRegistrationState {
